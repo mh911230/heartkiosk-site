@@ -86,6 +86,20 @@
     }
   }
 
+  /* ---------- 4-1. 유입 경로(utm) 기억 ----------
+     광고·게시글 링크에 붙은 utm_source / utm_content 등을 이 브라우저 탭에만 기억해 두었다가
+     예약 신청서를 보낼 때 함께 전송합니다. 신청하지 않으면 어디에도 보내지 않습니다. */
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var utm = {};
+  try {
+    var saved = JSON.parse(sessionStorage.getItem("hk_utm") || "{}");
+    var qs = new URLSearchParams(location.search);
+    var fresh = {};
+    UTM_KEYS.forEach(function (k) { var v = qs.get(k); if (v) fresh[k] = v.slice(0, 80); });
+    utm = Object.keys(fresh).length ? fresh : saved;
+    sessionStorage.setItem("hk_utm", JSON.stringify(utm));
+  } catch (e) { utm = {}; }
+
   /* ---------- 5. 예약 폼 ---------- */
   var form = document.getElementById("reserve-form");
   if (!form) return;
@@ -132,6 +146,7 @@
     lines.push("· 연락처: " + val("phone"));
     if (val("email")) lines.push("· 이메일: " + val("email"));
     lines.push("· 신청 옵션: " + optionText());
+    if (val("guests")) lines.push("· 예상 하객 수: " + val("guests"));
     if (val("referrer")) lines.push("· 짝꿍 이벤트 추천인: " + val("referrer"));
     if (val("memo")) lines.push("· 문의 내용: " + val("memo"));
     lines.push("");
@@ -185,6 +200,12 @@
           option: optionText(),
           referrer: val("referrer"),
           memo: val("memo"),
+          guests: val("guests"),
+          utmSource: utm.utm_source || "",
+          utmMedium: utm.utm_medium || "",
+          utmCampaign: utm.utm_campaign || "",
+          utmContent: utm.utm_content || "",
+          utmTerm: utm.utm_term || "",
           source: "heartkiosk.com"
         }),
         redirect: "follow"

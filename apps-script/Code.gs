@@ -2,19 +2,30 @@
  * 마음 키오스크 — 예약 접수 웹앱 (Google Apps Script)
  * ------------------------------------------------------------
  * reserve.html 의 신청서를 구글 시트 '마음 키오스크 예약 접수'에 한 줄씩 저장합니다.
+ * 새 신청이 들어오면 NOTIFY_TO 주소로 알림 메일도 보냅니다(2026-12 추가).
  * 배포: 배포 > 새 배포 > 웹 앱 / 실행 대상: 나 / 액세스 권한: 모든 사용자
+ * 코드를 바꾼 뒤에는 "배포 관리 > 수정 > 새 버전"으로 다시 배포해야 반영됩니다.
  */
 
 var SHEET_ID = '1NEXQxOExz3vEyht3xGsRg2LgBLk-7hehNpRYTQe18rM';
 var SHEET_NAME = '시트1';
 var TZ = 'Asia/Seoul';
-var HEADER = ['접수시각', '예식일', '예식시간', '예식장', '주소', '신랑', '신부', '연락처', '이메일', '옵션', '추천인', '문의'];
+var HEADER = ['접수시각', '예식일', '예식시간', '예식장', '주소', '신랑', '신부', '연락처', '이메일', '옵션', '추천인', '문의', '하객수', '유입', '소재', '캠페인'];
+
+/* 새 예약 신청 알림을 받을 주소. 쉼표로 여러 개를 적을 수 있습니다.
+   비워 두면 이 스크립트를 배포한 계정(시트 주인)의 Gmail로만 갑니다. */
+var NOTIFY_TO = 'heartkioskofficial@gmail.com';
 
 function getSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   if (!ss) ss = SpreadsheetApp.openById(SHEET_ID);
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
   if (sheet.getLastRow() === 0) sheet.appendRow(HEADER);
+  /* 예전 머리글(12칸)이면 새 칸 이름을 뒤에 이어 적는다 */
+  var have = sheet.getLastColumn();
+  if (have < HEADER.length) {
+    sheet.getRange(1, have + 1, 1, HEADER.length - have).setValues([HEADER.slice(have)]);
+  }
   return sheet;
 }
 
@@ -56,11 +67,16 @@ function doPost(e) {
       pick_(d, ['email']),
       pick_(d, ['option']),
       pick_(d, ['referrer']),
-      pick_(d, ['memo', 'message'])
+      pick_(d, ['memo', 'message']),
+      pick_(d, ['guests']),
+      pick_(d, ['utmSource']),
+      pick_(d, ['utmContent']),
+      pick_(d, ['utmCampaign'])
     ].map(function (v) { return String(v); });
     /* 전화번호·시각이 숫자로 바뀌지 않도록 텍스트 서식으로 한 줄 추가 */
     var row = sheet.getLastRow() + 1;
     sheet.getRange(row, 1, 1, HEADER.length).setNumberFormat('@').setValues([values]);
+    notify_(values);
     return ContentService.createTextOutput(JSON.stringify({ ok: true }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
@@ -68,6 +84,32 @@ function doPost(e) {
       .setMimeType(ContentService.MimeType.JSON);
   } finally {
     try { lock.releaseLock(); } catch (e2) {}
+  }
+}
+
+/**
+ * 새 신청 알림 메일. 메일이 실패해도 접수(시트 저장)는 성공으로 둔다.
+ */
+function notify_(values) {
+  try {
+    var to = [];
+    if (NOTIFY_TO) to.push(NOTIFY_TO);
+    var me = Session.getEffectiveUser().getEmail();
+    if (me && to.join(',').indexOf(me) < 0) to.push(me);
+    if (!to.length) return;
+    var lines = [];
+    for (var i = 0; i < HEADER.length; i++) {
+      if (values[i]) lines.push(HEADER[i] + ': ' + values[i]);
+    }
+    lines.push('');
+    lines.push('시트: https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/edit');
+    MailApp.sendEmail({
+      to: to.join(','),
+      subject: '[마음 키오스크 예약 신청] ' + values[1] + ' ' + values[3] + ' / ' + values[9],
+      body: lines.join('\n')
+    });
+  } catch (err) {
+    console.error('알림 메일 실패: ' + err);
   }
 }
 
@@ -92,6 +134,9 @@ function testAppend() {
     email: '',
     option: '테스트 옵션',
     referrer: '',
-    memo: '설치 테스트 행입니다.'
+    memo: '설치 테스트 행입니다.',
+    guests: '100~200명',
+    utmSource: 'selftest',
+    utmContent: 'test'
   }) } });
 }

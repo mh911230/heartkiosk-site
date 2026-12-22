@@ -43,28 +43,22 @@
   <!-- 옵션 요약 -->
   <section class="section section--tight">
     <div class="container">
-      <div class="price-grid">
-        <div class="price-card">
-          <h3>키오스크만 대여</h3>
-          <p class="desc">안내 직원 포함 · 현금/카드/계좌이체</p>
-          <div class="price"><span class="amount">30만원</span></div>
-          <p class="deposit">예약금 3만원</p>
-        </div>
+      <div class="price-grid price-grid--two">
         <div class="price-card is-featured">
-          <span class="price-tag">가장 많이 선택</span>
+          <span class="price-tag">기본 상품</span>
+          <h3>키오스크로 축의대 대체</h3>
+          <p class="desc">키오스크 2대 · 현금/계좌 이체 · 종이/QR 식권 · 장부 엑셀</p>
+          <div class="price"><span class="amount">50만원</span><span class="unit">/ 키오스크 2대</span></div>
+          <p class="deposit">예약금 5만원</p>
+        </div>
+        <div class="price-card">
           <h3>축의대 전담</h3>
-          <p class="desc">양측 전체 70만원 · 1측 50만원</p>
+          <p class="desc">봉투로 받는 축의금까지 양측 축의대 전체 전담</p>
           <div class="price"><span class="amount">70만원</span></div>
           <p class="deposit">예약금 7만원</p>
         </div>
-        <div class="price-card">
-          <h3>축의금 이체 QR</h3>
-          <p class="desc">계좌이체 축의 · 모바일 식권</p>
-          <div class="price"><span class="amount">20만원</span></div>
-          <p class="deposit">예약금 2만원</p>
-        </div>
       </div>
-      <p class="price-note">안내 직원의 출장 거리에 따라 비용이 달라질 수 있으며, 짝꿍 이벤트(1인당 1만원·무제한) 할인이 적용됩니다.</p>
+      <p class="price-note">서울·경기·인천 기준이며 예식장 위치에 따라 출장비가 추가될 수 있습니다. 짝꿍 이벤트(1인당 1만원·무제한) 할인이 적용됩니다.</p>
     </div>
   </section>
 
@@ -144,31 +138,17 @@
               <label>희망 옵션 <span class="req">*</span></label>
               <div class="opt-group">
                 <label class="opt">
-                  <input type="radio" name="option" value="kiosk" data-label="키오스크만 대여 (30만원 · 예약금 3만원)">
+                  <input type="radio" name="option" value="replace" data-label="키오스크로 축의대 대체 (키오스크 2대 · 50만원 · 예약금 5만원)">
                   <span class="opt-body">
-                    <span class="opt-title"><span>키오스크만 대여</span><span class="opt-price">30만원</span></span>
-                    <span class="opt-desc">키오스크 1대 · 안내 직원 2명 / 현금·카드·계좌이체 / 예약금 3만원</span>
+                    <span class="opt-title"><span>키오스크로 축의대 대체</span><span class="opt-price">50만원</span></span>
+                    <span class="opt-desc">키오스크 2대 / 현금·계좌 이체 / 종이·QR 식권 / 장부 엑셀 / 예약금 5만원</span>
                   </span>
                 </label>
                 <label class="opt">
                   <input type="radio" name="option" value="desk-both" data-label="축의대 전담 — 양측 전체 (70만원 · 예약금 7만원)">
                   <span class="opt-body">
                     <span class="opt-title"><span>축의대 전담 · 양측 전체</span><span class="opt-price">70만원</span></span>
-                    <span class="opt-desc">키오스크 1대 · 직원 3명 / 축의대 전체 전담 / 예약금 7만원</span>
-                  </span>
-                </label>
-                <label class="opt">
-                  <input type="radio" name="option" value="desk-one" data-label="축의대 전담 — 1측만 (50만원 · 예약금 7만원)">
-                  <span class="opt-body">
-                    <span class="opt-title"><span>축의대 전담 · 1측만</span><span class="opt-price">50만원</span></span>
-                    <span class="opt-desc">신랑·신부 중 한쪽만 전담 / 예약금 7만원</span>
-                  </span>
-                </label>
-                <label class="opt">
-                  <input type="radio" name="option" value="qr" data-label="축의금 이체 QR 서비스 (20만원 · 예약금 2만원)">
-                  <span class="opt-body">
-                    <span class="opt-title"><span>축의금 이체 QR 서비스</span><span class="opt-price">20만원</span></span>
-                    <span class="opt-desc">계좌이체 축의 · 모바일 식권 발급 / 예약금 2만원</span>
+                    <span class="opt-desc">키오스크 2대와 담당 직원 / 축의대 전체 전담 / 예약금 7만원</span>
                   </span>
                 </label>
                 <label class="opt">
@@ -182,6 +162,18 @@
             </div>
 
             <div class="field">
+              <label for="guests">예상 하객 수 <span class="opt-note">선택</span></label>
+              <select id="guests" name="guests">
+                <option value="">선택</option>
+                <option>100명 이하</option>
+                <option>100~200명</option>
+                <option>200~300명</option>
+                <option>300명 이상</option>
+                <option>아직 모름</option>
+              </select>
+            </div>
+
+            <div class="field">
               <label for="referrer">짝꿍 이벤트 추천인 <span class="opt-note">선택</span></label>
               <input type="text" id="referrer" name="referrer" placeholder="추천해 주신 분의 성함 또는 연락처">
               <p class="hint">추천해 준 분과 추천받은 분 모두 1인당 1만원 할인됩니다.</p>
@@ -189,7 +181,7 @@
 
             <div class="field">
               <label for="memo">문의 내용 <span class="opt-note">선택</span></label>
-              <textarea id="memo" name="memo" placeholder="하객 규모, 축의대 운영 방식, 궁금하신 점을 자유롭게 적어 주세요."></textarea>
+              <textarea id="memo" name="memo" placeholder="예식장 식권 방식, 궁금하신 점을 자유롭게 적어 주세요."></textarea>
             </div>
 
             <label class="consent">
@@ -227,7 +219,8 @@
               <li>신청서 확인 → 담당자 연락</li>
               <li>예식일·옵션 확정</li>
               <li>예약금 입금 시 예약 확정</li>
-              <li>예식장 사전 협의 · 정산 양식 전달</li>
+              <li>축의금 받을 계좌 · 식권 기준 등록</li>
+              <li>예식장 사전 협의</li>
             </ul>
             <div class="bank-box" id="bank-box">
               <span class="small" style="color:var(--muted)">예약금 입금 계좌</span>
@@ -240,8 +233,9 @@
             <h3>이런 점 참고해 주세요</h3>
             <ul>
               <li>예식 <strong>2달 전까지</strong>는 무료 취소, 2달 이내는 전체 비용의 10% 수수료가 발생합니다(예약금 환불 불가).</li>
-              <li>안내 직원의 출장 거리에 따라 비용이 달라질 수 있습니다.</li>
-              <li>카드 결제 운영 시 예식 일주일 전까지 사업자등록번호를 키오스크에 등록합니다.</li>
+              <li>저희 사정으로 진행이 어려워지면 받은 금액을 전액 환불해 드립니다.</li>
+              <li>서울·경기·인천 기준이며, 예식장 위치에 따라 출장비가 추가될 수 있습니다.</li>
+              <li>2027년 3월 이후 예식을 예약받고 있습니다.</li>
               <li>인기 날짜는 일찍 마감되니 가능한 한 미리 문의해 주세요.</li>
             </ul>
             <div class="kakao-box">
@@ -277,7 +271,7 @@
       <span>상호명: 마음 키오스크</span>
       <span>대표자: 마음키오스크</span>
       <span>사업자등록번호: 4881502333</span>
-      <span>사업장주소: 경기 광명시 광명로 877 (광명동, 한진아파트)</span>
+      <span>사업장주소: 경기 광명시 광명로 877 (광명동)</span>
       <span>대표자 이메일: <a data-email="text" href="#">heartkioskofficial@gmail.com</a></span>
     </div>
     <div class="footer-bottom">© <span data-year>2026</span> 마음 키오스크. All rights reserved.</div>
