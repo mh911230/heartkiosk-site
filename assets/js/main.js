@@ -87,17 +87,18 @@
   }
 
   /* ---------- 4-1. 유입 경로(utm) 기억 ----------
-     광고·게시글 링크에 붙은 utm_source / utm_content 등을 이 브라우저 탭에만 기억해 두었다가
+     광고·게시글 링크에 붙은 utm_source / utm_content 등을 이 브라우저에 30일 동안 기억해 두었다가
      예약 신청서를 보낼 때 함께 전송합니다. 신청하지 않으면 어디에도 보내지 않습니다. */
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
   var utm = {};
   try {
-    var saved = JSON.parse(sessionStorage.getItem("hk_utm") || "{}");
+    var saved = JSON.parse(localStorage.getItem("hk_utm") || "{}");
+    if (!saved.at || Date.now() - saved.at > 30 * 24 * 3600 * 1000) saved = {};   /* 30일 지나면 버림 */
     var qs = new URLSearchParams(location.search);
     var fresh = {};
     UTM_KEYS.forEach(function (k) { var v = qs.get(k); if (v) fresh[k] = v.slice(0, 80); });
-    utm = Object.keys(fresh).length ? fresh : saved;
-    sessionStorage.setItem("hk_utm", JSON.stringify(utm));
+    if (Object.keys(fresh).length) { fresh.at = Date.now(); utm = fresh; localStorage.setItem("hk_utm", JSON.stringify(utm)); }
+    else utm = saved;
   } catch (e) { utm = {}; }
 
   /* ---------- 5. 예약 폼 ---------- */
@@ -220,6 +221,7 @@
         if (!data || data.ok !== true) throw new Error("unexpected response");
         if (submitBtn) submitBtn.disabled = false;
         showMsg("신청이 접수되었습니다. 확인 후 연락드릴게요.", "ok");
+        if (window.hkTrack) window.hkTrack("lead_submit", { utm_source: utm.utm_source || "", utm_content: utm.utm_content || "" });
         openResult(text, subject, false);
       }).catch(function () {
         if (submitBtn) submitBtn.disabled = false;
@@ -283,6 +285,9 @@
 
   /* 옵션 선택 시 안내 문구 갱신 (선택) */
   form.querySelectorAll('input[name="option"]').forEach(function (r) {
-    r.addEventListener("change", function () { if (msgBox) msgBox.className = "form-msg"; });
+    r.addEventListener("change", function () {
+      if (msgBox) msgBox.className = "form-msg";
+      if (window.hkTrack) window.hkTrack("checkout_intent", { plan: r.value });
+    });
   });
 })();
