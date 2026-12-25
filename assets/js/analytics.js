@@ -24,6 +24,49 @@
   window.fbq("init", PIXEL_ID);
   window.fbq("track", "PageView");
 
+  /* 자체 방문 기록: 방문자별로 무엇을 눌렀는지, 얼마나 머물렀는지 보려고 남깁니다.
+     세션 번호(무작위), 유입 경로, 본 페이지만 보내고 신청서 내용은 보내지 않습니다. */
+  var LOG_URL = "https://lab-olive-two.vercel.app/api/event";
+  function sid() {
+    try {
+      var s = sessionStorage.getItem("hk_sid");
+      if (!s) {
+        s = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+        sessionStorage.setItem("hk_sid", s);
+      }
+      return s;
+    } catch (e) { return ""; }
+  }
+  function utm() {
+    var out = {};
+    try {
+      var qs = new URLSearchParams(location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+        var v = qs.get(k); if (v) out[k] = v.slice(0, 80);
+      });
+      if (!Object.keys(out).length) {
+        var saved = JSON.parse(localStorage.getItem("hk_utm") || "{}");
+        if (saved.at && Date.now() - saved.at <= 30 * 24 * 3600 * 1000) { out = saved; delete out.at; }
+      }
+    } catch (e) { /* 저장이 막힌 브라우저 */ }
+    return out;
+  }
+  function log(event, params) {
+    try {
+      fetch(LOG_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({
+          experiment: "heartkiosk", event: event, params: params || {}, sid: sid(), utm: utm(),
+          path: location.pathname, referrer: document.referrer.slice(0, 300)
+        })
+      }).catch(function () {});
+    } catch (e) { /* 측정 실패는 무시 */ }
+  }
+  log("page_view", {});
+
   /* 공용 이벤트: lab과 같은 이름(cta_click, checkout_intent, lead_submit)을 씁니다 */
   var META = { checkout_intent: "InitiateCheckout", lead_submit: "Lead" };
   window.hkTrack = function (event, params) {
@@ -32,13 +75,40 @@
       if (META[event]) window.fbq("track", META[event], params || {});
       else window.fbq("trackCustom", event, params || {});
     } catch (e) { /* 측정 실패는 무시 */ }
+    log(event, params);
   };
 
+  /* 진단용 기록(판정 지표 아님): 머문 시간, 내린 깊이, 가격을 봤는지, 누른 것.
+     GA4·픽셀에는 보내지 않고 자체 기록에만 page_view의 engage 값으로 남깁니다. */
+  var sent = {};
+  function once(kind) { if (sent[kind]) return; sent[kind] = 1; log("page_view", { engage: kind }); }
+  [10, 30, 60].forEach(function (s) { setTimeout(function () { once("dwell" + s); }, s * 1000); });
+  window.addEventListener("scroll", function () {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    var p = window.scrollY / max;
+    if (p >= 0.25) once("scroll25");
+    if (p >= 0.5) once("scroll50");
+    if (p >= 0.9) once("scroll90");
+  }, { passive: true });
+  document.addEventListener("DOMContentLoaded", function () {
+    var price = document.getElementById("price");
+    if (price && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        if (es.some(function (e) { return e.isIntersecting; })) once("price_seen");
+      }, { threshold: 0.2 }).observe(price);
+    }
+  });
+
   document.addEventListener("click", function (e) {
-    var a = e.target.closest ? e.target.closest("a") : null;
-    if (!a) return;
-    var href = a.getAttribute("href") || "";
+    var t = e.target.closest ? e.target.closest("a, button, summary") : null;
+    if (!t) return;
+    var href = t.getAttribute("href") || "";
     if (href.indexOf("reserve.html") === 0) window.hkTrack("cta_click", { target: "reserve" });
-    else if (a.hasAttribute("data-kakao")) window.hkTrack("cta_click", { target: "kakao" });
+    else if (t.hasAttribute("data-kakao")) window.hkTrack("cta_click", { target: "kakao" });
+    else {
+      var label = t.tagName === "SUMMARY" ? "faq" : (href || t.id || t.className || t.tagName).toString().slice(0, 40);
+      log("page_view", { engage: "click", target: label });
+    }
   });
 })();
