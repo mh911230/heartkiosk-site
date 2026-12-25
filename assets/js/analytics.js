@@ -27,15 +27,18 @@
   /* 자체 방문 기록: 방문자별로 무엇을 눌렀는지, 얼마나 머물렀는지 보려고 남깁니다.
      세션 번호(무작위), 유입 경로, 본 페이지만 보내고 신청서 내용은 보내지 않습니다. */
   var LOG_URL = "https://lab-olive-two.vercel.app/api/event";
+  var SID = "";   /* 인앱 브라우저가 중간에 저장소를 비워도 한 화면 안에서는 같은 번호를 씁니다 */
   function sid() {
+    if (SID) return SID;
     try {
       var s = sessionStorage.getItem("hk_sid");
       if (!s) {
         s = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
         sessionStorage.setItem("hk_sid", s);
       }
+      SID = s;
       return s;
-    } catch (e) { return ""; }
+    } catch (e) { SID = String(Date.now()) + Math.random().toString(16).slice(2); return SID; }
   }
   function utm() {
     var out = {};
