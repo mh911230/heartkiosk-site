@@ -80,7 +80,7 @@ PG 결제가 없어졌기 때문에, 예약 페이지는 **신청서 작성 → 
 |---|---|
 | 시트 | `마음 키오스크 예약 접수` — https://docs.google.com/spreadsheets/d/1NEXQxOExz3vEyht3xGsRg2LgBLk-7hehNpRYTQe18rM/edit |
 | Apps Script 프로젝트 | `마음 키오스크 예약 접수 웹앱` (시트에 붙은 프로젝트, ID `1g_PwUUgHn-68of4rwCb2bYjRsN_WDziBkwruyeWjTQ5sucyyEOdTavB7`) |
-| 웹 앱 URL | https://script.google.com/macros/s/AKfycbz_BPUhixFr8Ry1ykMga9UlzV8BID5XUM-vDwRhpYB3F7huJtfUK_Jx7or62Uo9x8jV/exec |
+| 웹 앱 URL | https://script.google.com/macros/s/AKfycbxLrMZcIIBmAV7nZYw4hSiX7rwj1EGZ0yZxV1Q0RBI3YA5NE2kySoqkFpNpZQp12Bza/exec |
 | 배포 설정 | 실행 대상: 나(kmh123012@gmail.com) · 액세스 권한: **모든 사용자** · 버전 2 |
 | 코드 사본 | `apps-script/Code.gs` (사이트 폴더 안) |
 
