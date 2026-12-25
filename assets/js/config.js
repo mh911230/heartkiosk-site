@@ -28,7 +28,7 @@ window.HK_CONFIG = {
         Google Apps Script 웹앱 URL, Formspree 같은 엔드포인트를 넣으면
         '신청서 보내기'가 그 주소로 데이터를 POST 합니다.
         비워 두면 메일 보내기 · 내용 복사 · 카카오톡 문의 방식으로 동작합니다. */
-  reserveEndpoint: "https://script.google.com/macros/s/AKfycbz_BPUhixFr8Ry1ykMga9UlzV8BID5XUM-vDwRhpYB3F7huJtfUK_Jx7or62Uo9x8jV/exec",
+  reserveEndpoint: "https://script.google.com/macros/s/AKfycbxLrMZcIIBmAV7nZYw4hSiX7rwj1EGZ0yZxV1Q0RBI3YA5NE2kySoqkFpNpZQp12Bza/exec",
 
   /* 6) 유튜브 영상 ID (사용 영상) */
   youtubeId: "QH8jgQp7Ydk"
