@@ -767,3 +767,19 @@ p:last-child { margin-bottom: 0; }
   .screen-grid { grid-template-columns: 1fr; }
   .phone-row { grid-template-columns: 1fr; max-width: 300px; }
 }
+
+/* 홈 첫 화면 얼리버드 가격 (2026-12-25) */
+.hero-offer {
+  display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+  margin: 0 auto 28px; padding: 12px 22px; border-radius: 14px; text-decoration: none;
+  background: rgba(255, 255, 255, .96); color: var(--ink); box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+}
+.hero-offer-tag { background: var(--accent); color: #fff; font-weight: 700; font-size: 14px; padding: 4px 10px; border-radius: 999px; }
+.hero-offer-when { font-size: 15px; font-weight: 600; color: var(--body); }
+.hero-offer-price { display: inline-flex; align-items: baseline; gap: 8px; }
+.hero-offer-price s { font-size: 14px; color: #8f8f8f; }
+.hero-offer-price strong { font-family: var(--serif); font-size: 26px; font-weight: 700; color: var(--green-800); line-height: 1; }
+@media (max-width: 640px) {
+  .hero-offer { padding: 12px 16px; margin-bottom: 22px; }
+  .hero-offer-price strong { font-size: 24px; }
+}
