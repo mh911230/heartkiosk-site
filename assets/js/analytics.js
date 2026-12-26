@@ -27,18 +27,17 @@
   /* 자체 방문 기록: 방문자별로 무엇을 눌렀는지, 얼마나 머물렀는지 보려고 남깁니다.
      세션 번호(무작위), 유입 경로, 본 페이지만 보내고 신청서 내용은 보내지 않습니다. */
   var LOG_URL = "https://lab-olive-two.vercel.app/api/event";
-  var SID = "";   /* 인앱 브라우저가 중간에 저장소를 비워도 한 화면 안에서는 같은 번호를 씁니다 */
+  var SID = "";   /* 한 화면 안에서는 같은 번호를 씁니다 */
   function sid() {
     if (SID) return SID;
+    /* 인스타그램 앱 안 브라우저는 페이지를 옮기면 sessionStorage가 비워져서, localStorage에 30분 동안 둡니다 */
     try {
-      var s = sessionStorage.getItem("hk_sid");
-      if (!s) {
-        s = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
-        sessionStorage.setItem("hk_sid", s);
-      }
-      SID = s;
-      return s;
-    } catch (e) { SID = String(Date.now()) + Math.random().toString(16).slice(2); return SID; }
+      var saved = JSON.parse(localStorage.getItem("hk_sid") || "{}");
+      if (saved.id && Date.now() - saved.at < 30 * 60 * 1000) SID = saved.id;
+    } catch (e) { /* 저장이 막힌 브라우저 */ }
+    if (!SID) SID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+    try { localStorage.setItem("hk_sid", JSON.stringify({ id: SID, at: Date.now() })); } catch (e) { /* 무시 */ }
+    return SID;
   }
   function utm() {
     var out = {};
