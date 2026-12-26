@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>예약 문의 | 마음 키오스크</title>
-<meta name="description" content="축의금 키오스크 예약 문의 — 예식일, 예식장, 신랑·신부 성함, 연락처와 희망 옵션을 남겨 주시면 확인 후 연락드립니다.">
+<title>예약 신청 | 마음 키오스크</title>
+<meta name="description" content="축의금 키오스크 예약 신청. 예식일, 예식장, 연락처만 남기시면 예약 가능 여부와 상세 안내를 문자나 이메일로 보내 드립니다. 신청할 때는 결제가 없습니다.">
 <meta name="theme-color" content="#173c28">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,10 +21,10 @@
       <a href="procedure.html">진행 절차</a>
       <a href="about.html">서비스 소개</a>
       <a href="reviews.html">사용후기</a>
-      <a href="reserve.html" aria-current="page">예약하기</a>
+      <a href="reserve.html" aria-current="page">예약 신청</a>
     </nav>
     <div class="header-actions">
-      <a class="btn btn--primary btn--sm" href="#apply">예약 문의</a>
+      <a class="btn btn--primary btn--sm" href="#apply">예약 신청</a>
       <button class="nav-toggle" aria-label="메뉴 열기" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -34,25 +34,9 @@
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">Reservation</span>
-      <h1>예약 문의</h1>
-      <p>아래 내용을 남겨 주시면 담당자가 확인 후 연락드립니다.<br>예식일과 예식장만 정해져 있어도 문의 가능합니다.</p>
-      <div class="breadcrumb"><a href="index.html">홈</a> · 예약 문의</div>
-    </div>
-  </section>
-
-  <!-- 옵션 요약 -->
-  <section class="section section--tight">
-    <div class="container">
-      <div class="price-grid price-grid--one">
-        <div class="price-card is-featured">
-          <span class="price-tag">얼리버드 50% 할인</span>
-          <h3>키오스크로 축의대 대체</h3>
-          <p class="desc">현금/계좌 이체 · 종이/QR 식권 · 장부 엑셀</p>
-          <div class="price"><span class="was">정상가 100만원</span><span class="amount">50만원</span></div>
-          <p class="deposit">2027년 예식 얼리버드 · 예약금 5만원</p>
-        </div>
-      </div>
-      <p class="price-note">서울·경기·인천 기준이며 예식장 위치에 따라 출장비가 추가될 수 있습니다. 얼리버드 가격은 2027년 예식에 적용되며, 2028년 이후 예식은 정상가 100만원입니다. 짝꿍 이벤트(1인당 1만원·무제한) 할인이 적용됩니다.</p>
+      <h1>예약 신청</h1>
+      <p>세 가지만 남기시면 예약 가능 여부와 상세 안내를 보내 드립니다.<br>신청할 때는 결제가 없고, 신청만으로 예약이 확정되지 않습니다.</p>
+      <div class="breadcrumb"><a href="index.html">홈</a> · 예약 신청</div>
     </div>
   </section>
 
@@ -62,133 +46,48 @@
       <div class="reserve-layout">
 
         <div class="form-card">
-          <h2>예약 신청서</h2>
-          <p class="form-desc"><span style="color:var(--accent)">*</span> 표시는 필수 입력 항목입니다.</p>
+          <h2>예약 신청</h2>
+          <p class="form-desc">예약 가능 여부와 상세 안내를 문자 또는 이메일로 보내 드립니다.</p>
 
           <div class="form-msg" role="status" aria-live="polite"></div>
 
           <form id="reserve-form" novalidate>
-            <div class="field-row">
-              <div class="field">
-                <label for="weddingDate">예식 날짜 <span class="req">*</span></label>
-                <input type="date" id="weddingDate" name="weddingDate" required>
-              </div>
-              <div class="field">
-                <label for="weddingTime">예식 시간 <span class="opt-note">선택</span></label>
-                <select id="weddingTime" name="weddingTime">
-                  <option value="">시간 선택</option>
-                  <option>오전 10:00</option>
-                  <option>오전 10:30</option>
-                  <option>오전 11:00</option>
-                  <option>오전 11:30</option>
-                  <option>낮 12:00</option>
-                  <option>낮 12:30</option>
-                  <option>오후 1:00</option>
-                  <option>오후 1:30</option>
-                  <option>오후 2:00</option>
-                  <option>오후 2:30</option>
-                  <option>오후 3:00</option>
-                  <option>오후 4:00</option>
-                  <option>오후 5:00</option>
-                  <option>오후 6:00</option>
-                  <option>미정</option>
-                </select>
-              </div>
+            <div class="field">
+              <label for="weddingDate">예식 날짜 <span class="req">*</span></label>
+              <input type="date" id="weddingDate" name="weddingDate" required>
+              <p class="hint">2027년 3월 이후 예식을 예약받고 있습니다.</p>
             </div>
 
             <div class="field">
-              <label for="venue">예식장 이름 <span class="req">*</span></label>
-              <input type="text" id="venue" name="venue" required placeholder="예) 강동 루벨 웨딩홀" autocomplete="off">
+              <label for="venue">예식장 이름 또는 지역 <span class="req">*</span></label>
+              <input type="text" id="venue" name="venue" required maxlength="100" placeholder="예) ○○웨딩홀, 서울 강동구" autocomplete="off">
             </div>
 
             <div class="field">
-              <label for="venueAddress">예식장 주소 <span class="opt-note">선택 · 출장 거리 확인용</span></label>
-              <input type="text" id="venueAddress" name="venueAddress" placeholder="예) 서울 강동구 천호대로 000" autocomplete="off">
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="groom">신랑 성함 <span class="req">*</span></label>
-                <input type="text" id="groom" name="groom" required placeholder="홍길동" autocomplete="off">
-              </div>
-              <div class="field">
-                <label for="bride">신부 성함 <span class="req">*</span></label>
-                <input type="text" id="bride" name="bride" required placeholder="김영희" autocomplete="off">
-              </div>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="phone">연락처 <span class="req">*</span></label>
-                <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000" autocomplete="tel" inputmode="tel">
-              </div>
-              <div class="field">
-                <label for="email">이메일 <span class="opt-note">선택</span></label>
-                <input type="email" id="email" name="email" placeholder="example@email.com" autocomplete="email">
-              </div>
+              <label for="contact">안내받을 휴대폰 번호 또는 이메일 <span class="req">*</span></label>
+              <input type="text" id="contact" name="contact" required maxlength="100" placeholder="010-0000-0000 또는 example@email.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+              <p class="hint">둘 중 편한 것 하나만 적으시면 됩니다.</p>
             </div>
 
             <div class="field">
-              <label>희망 옵션 <span class="req">*</span></label>
-              <div class="opt-group">
-                <label class="opt">
-                  <input type="radio" name="option" value="replace" data-label="키오스크로 축의대 대체 (2027년 예식 얼리버드 50만원, 2028년 이후 100만원 · 예약금 5만원)">
-                  <span class="opt-body">
-                    <span class="opt-title"><span>키오스크로 축의대 대체</span><span class="opt-price">얼리버드 50만원</span></span>
-                    <span class="opt-desc">현금·계좌 이체 / 종이·QR 식권 / 장부 엑셀 / 예약금 5만원 · 2028년 이후 예식은 100만원</span>
-                  </span>
-                </label>
-                <label class="opt">
-                  <input type="radio" name="option" value="consult" data-label="상담 후 결정">
-                  <span class="opt-body">
-                    <span class="opt-title"><span>상담 후 결정</span><span class="opt-price">상담</span></span>
-                    <span class="opt-desc">하객 규모·예식장에 맞춰 안내드립니다.</span>
-                  </span>
-                </label>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="guests">예상 하객 수 <span class="opt-note">선택</span></label>
-              <select id="guests" name="guests">
-                <option value="">선택</option>
-                <option>100명 이하</option>
-                <option>100~200명</option>
-                <option>200~300명</option>
-                <option>300명 이상</option>
-                <option>아직 모름</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="referrer">짝꿍 이벤트 추천인 <span class="opt-note">선택</span></label>
-              <input type="text" id="referrer" name="referrer" placeholder="추천해 주신 분의 성함 또는 연락처">
-              <p class="hint">추천해 준 분과 추천받은 분 모두 1인당 1만원 할인됩니다.</p>
-            </div>
-
-            <div class="field">
-              <label for="memo">문의 내용 <span class="opt-note">선택</span></label>
-              <textarea id="memo" name="memo" placeholder="예식장 식권 방식, 궁금하신 점을 자유롭게 적어 주세요."></textarea>
+              <label for="memo">궁금한 점 <span class="opt-note">선택</span></label>
+              <textarea id="memo" name="memo" maxlength="1000" placeholder="예상 하객 수, 식권 방식, 짝꿍 이벤트 추천인 등을 자유롭게 적어 주세요."></textarea>
             </div>
 
             <label class="consent">
               <input type="checkbox" name="consent" required>
-              <span>예약 상담을 위해 <strong>성함·연락처·예식일·예식장</strong> 정보를 수집·이용하는 데 동의합니다. (<a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>)</span>
+              <span>예약 가능 여부와 상세 안내를 받기 위해 <strong>연락처·예식일·예식장</strong> 정보를 수집·이용하는 데 동의합니다. (<a href="privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>)</span>
             </label>
 
-            <button class="btn btn--primary btn--block" type="submit">신청서 보내기</button>
+            <button class="btn btn--primary btn--block" type="submit">예약 신청하고 안내 받기</button>
           </form>
 
           <div class="result" id="reserve-result">
             <div class="result-head">
               <span class="badge">✓</span>
-              <strong>신청 내용이 정리되었습니다</strong>
+              <strong id="result-title">예약 신청이 접수되었습니다</strong>
             </div>
-            <ol class="steps">
-              <li>아래 내용을 확인한 뒤 <strong>‘메일로 보내기’</strong>를 눌러 주세요. 메일 앱이 열리면 그대로 전송하시면 됩니다.</li>
-              <li>메일 앱이 없다면 <strong>‘내용 복사’</strong> 후 카카오톡 채널로 붙여넣어 보내 주세요.</li>
-              <li>접수 확인 후 담당자가 연락처로 연락드립니다.</li>
-            </ol>
+            <ol class="steps" id="result-steps"></ol>
             <div class="summary" id="reserve-summary"></div>
             <div class="btn-row">
               <a class="btn btn--primary" id="result-mail" href="#">메일로 보내기</a>
@@ -203,23 +102,19 @@
           <div class="side-card">
             <h3>예약 절차</h3>
             <ul>
-              <li>신청서 확인 → 담당자 연락</li>
-              <li>예식일·옵션 확정</li>
-              <li>예약금 입금 시 예약 확정</li>
+              <li>예약 신청 (결제 없음)</li>
+              <li>예약 가능 여부 · 상세 안내 발송 (문자 또는 이메일)</li>
+              <li>안내를 보고 결정하시면 예약금 입금 → 예약 확정</li>
               <li>축의금 받을 계좌 · 식권 기준 등록</li>
               <li>예식장 사전 협의</li>
             </ul>
-            <div class="bank-box" id="bank-box">
-              <span class="small" style="color:var(--muted)">예약금 입금 계좌</span>
-              <span class="acct" data-bank-line>예약 확인 후 안내드립니다</span>
-              <span class="small" data-bank-holder></span>
-            </div>
           </div>
 
           <div class="side-card">
             <h3>이런 점 참고해 주세요</h3>
             <ul>
-              <li>예식 <strong>2달 전까지</strong>는 무료 취소, 2달 이내는 전체 비용의 10% 수수료가 발생합니다(예약금 환불 불가).</li>
+              <li>신청만으로는 예약이 확정되지 않으며, 취소 수수료도 없습니다.</li>
+              <li>예약 확정 후에는 예식 <strong>2달 전까지</strong> 무료 취소, 2달 이내는 전체 비용의 10% 수수료가 발생합니다(예약금 환불 불가).</li>
               <li>저희 사정으로 진행이 어려워지면 받은 금액을 전액 환불해 드립니다.</li>
               <li>서울·경기·인천 기준이며, 예식장 위치에 따라 출장비가 추가될 수 있습니다.</li>
               <li>2027년 3월 이후 예식을 예약받고 있습니다.</li>
@@ -236,6 +131,22 @@
       </div>
     </div>
   </section>
+
+  <!-- 옵션 요약 -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="price-grid price-grid--one">
+        <div class="price-card is-featured">
+          <span class="price-tag">얼리버드 50% 할인</span>
+          <h3>키오스크로 축의대 대체</h3>
+          <p class="desc">현금/계좌 이체 · 종이/QR 식권 · 장부 엑셀</p>
+          <div class="price"><span class="was">정상가 100만원</span><span class="amount">50만원</span></div>
+          <p class="deposit">2027년 예식 얼리버드 · 신청할 때는 결제 없음</p>
+        </div>
+      </div>
+      <p class="price-note">신청은 무료이며, 예약금 5만원은 예약 가능 여부를 안내받고 예약을 확정하실 때만 받습니다. 서울·경기·인천 기준이며 예식장 위치에 따라 출장비가 추가될 수 있습니다. 얼리버드 가격은 2027년 예식에 적용되며, 2028년 이후 예식은 정상가 100만원입니다. 짝꿍 이벤트(1인당 1만원·무제한) 할인이 적용됩니다.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -250,7 +161,7 @@
         <a href="procedure.html">진행 절차</a>
         <a href="about.html">서비스 소개</a>
         <a href="reviews.html">사용후기</a>
-        <a href="reserve.html">예약하기</a>
+        <a href="reserve.html">예약 신청</a>
         <a href="privacy.html">개인정보처리방침</a>
       </nav>
     </div>
@@ -266,23 +177,8 @@
 </footer>
 
 <a class="float-kakao" data-kakao href="#" aria-label="카카오톡으로 문의하기"><span class="dot"></span>카톡 문의</a>
-<script src="assets/js/analytics.js"></script>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/main.js"></script>
-<script>
-/* 계좌 설정(config.js)이 채워져 있으면 계좌 안내 박스를 갱신 */
-(function () {
-  var c = window.HK_CONFIG || {};
-  var b = c.bank || {};
-  if (!b.bankName || !b.accountNumber) return;
-  var line = document.querySelector("[data-bank-line]");
-  var holder = document.querySelector("[data-bank-holder]");
-  if (line) line.textContent = b.bankName + " " + b.accountNumber;
-  if (holder) holder.textContent = "예금주: " + (b.holder || "");
-  if (c.phone) {
-    var box = document.querySelector(".side-card .small");
-  }
-})();
-</script>
+<script src="assets/js/analytics.js?v=1226b"></script>
+<script src="assets/js/config.js?v=1226b"></script>
+<script src="assets/js/main.js?v=1226b"></script>
 </body>
 </html>
