@@ -144,23 +144,8 @@
   </div>
 </footer>
 
-<script src="assets/js/analytics.js?v=1230p"></script>
-<script src="assets/js/config.js?v=1230p"></script>
-<script src="assets/js/main.js?v=1230p"></script>
-<script>
-/* 영상 재생 진단 기록: 새 이벤트 이름을 만들지 않고 page_view의 engage 값으로 남깁니다. */
-(function () {
-  var v = document.getElementById("partnerVideo");
-  if (!v || !window.hkEngage) return;
-  v.addEventListener("play", function () { window.hkEngage("video_play"); });
-  v.addEventListener("timeupdate", function () {
-    if (!v.duration) return;
-    var p = v.currentTime / v.duration;
-    if (p >= 0.25) window.hkEngage("video_25");
-    if (p >= 0.5) window.hkEngage("video_50");
-    if (p >= 0.9) window.hkEngage("video_90");
-  });
-})();
-</script>
+<script src="assets/js/analytics.js?v=1230q"></script>
+<script src="assets/js/config.js?v=1230q"></script>
+<script src="assets/js/main.js?v=1230q"></script>
 </body>
 </html>

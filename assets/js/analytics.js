@@ -95,6 +95,17 @@
     if (p >= 0.9) once("scroll90");
   }, { passive: true });
   document.addEventListener("DOMContentLoaded", function () {
+    /* 영상 재생 진단 기록: 새 이벤트 이름 없이 page_view의 engage 값으로 남깁니다. */
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (v) {
+      v.addEventListener("play", function () { once("video_play"); });
+      v.addEventListener("timeupdate", function () {
+        if (!v.duration) return;
+        var p = v.currentTime / v.duration;
+        if (p >= 0.25) once("video_25");
+        if (p >= 0.5) once("video_50");
+        if (p >= 0.9) once("video_90");
+      });
+    });
     var price = document.getElementById("price");
     if (price && "IntersectionObserver" in window) {
       new IntersectionObserver(function (es) {
