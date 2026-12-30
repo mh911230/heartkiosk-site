@@ -84,7 +84,8 @@
      GA4·픽셀에는 보내지 않고 자체 기록에만 page_view의 engage 값으로 남깁니다. */
   var sent = {};
   function once(kind) { if (sent[kind]) return; sent[kind] = 1; log("page_view", { engage: kind }); }
-  [10, 30, 60].forEach(function (s) { setTimeout(function () { once("dwell" + s); }, s * 1000); });
+  [10, 30, 60, 120, 180].forEach(function (s) { setTimeout(function () { once("dwell" + s); }, s * 1000); });
+  window.hkEngage = once;   /* 영상 재생처럼 페이지별 진단 기록에 씁니다 */
   window.addEventListener("scroll", function () {
     var max = document.documentElement.scrollHeight - window.innerHeight;
     if (max <= 0) return;

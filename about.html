@@ -40,6 +40,23 @@
     </div>
   </section>
 
+  <!-- 소개 영상 -->
+  <section class="section section--tight" id="intro-video">
+    <div class="container-narrow">
+      <div class="section-head reveal">
+        <span class="eyebrow">Watch</span>
+        <h2>54초로 보는 마음 키오스크</h2>
+        <p>하객이 현금과 계좌 이체로 축의하고 식권을 받는 과정입니다.</p>
+      </div>
+      <div class="video-frame reveal">
+        <video id="introVideo" controls playsinline preload="none" poster="assets/img/partner-poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;background:#000">
+          <source src="assets/video/service-intro.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="video-caption">영상 속 화면은 시연용 예시 화면입니다.</p>
+    </div>
+  </section>
+
   <!-- 제공 서비스 -->
   <section class="section">
     <div class="container">
@@ -276,8 +293,23 @@
 </footer>
 
 <a class="float-kakao" data-kakao href="#" aria-label="카카오톡으로 문의하기"><span class="dot"></span>카톡 문의</a>
-<script src="assets/js/analytics.js?v=1226b"></script>
-<script src="assets/js/config.js?v=1226b"></script>
-<script src="assets/js/main.js?v=1226b"></script>
+<script src="assets/js/analytics.js?v=1230p"></script>
+<script src="assets/js/config.js?v=1230p"></script>
+<script src="assets/js/main.js?v=1230p"></script>
+<script>
+/* 영상 재생 진단 기록: 새 이벤트 이름 없이 page_view의 engage 값으로 남깁니다. */
+(function () {
+  var v = document.getElementById("introVideo");
+  if (!v || !window.hkEngage) return;
+  v.addEventListener("play", function () { window.hkEngage("video_play"); });
+  v.addEventListener("timeupdate", function () {
+    if (!v.duration) return;
+    var p = v.currentTime / v.duration;
+    if (p >= 0.25) window.hkEngage("video_25");
+    if (p >= 0.5) window.hkEngage("video_50");
+    if (p >= 0.9) window.hkEngage("video_90");
+  });
+})();
+</script>
 </body>
 </html>
